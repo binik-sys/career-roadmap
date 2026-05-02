@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>biniwinihudini · Career Roadmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f2ee;
+      --bg-warm: #eceae5;
+      --bg-surface: #ffffff;
+      --bg-deep: #e8e5df;
+      --border: rgba(28,25,23,0.07);
+      --border-strong: rgba(28,25,23,0.13);
+      --fg: #1c1917;
+      --fg-soft: #5c5753;
+      --fg-muted: #8c8580;
+      --fg-faint: #c4c0ba;
+      --accent: #d05025;
+      --accent-soft: rgba(208,80,37,0.07);
+      --accent-warn: #b04528;
+      --mono: 'IBM Plex Mono', monospace;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Instrument Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent-soft); color: var(--accent); }
+
+    .mono { font-family: var(--mono); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.7em; }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 64px 80px;
+      perspective: 1200px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: var(--border);
+    }
+
+    .hero-pretitle {
+      color: var(--fg-muted);
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.6rem, 9vw, 8rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      margin-bottom: 40px;
+      color: var(--fg);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      max-width: 720px;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta .h-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      color: var(--fg-soft);
+    }
+
+    .hero-meta .h-item .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
+    }
+
+    /* ─── Band ─── */
+    .band {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244,242,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 64px;
+      display: flex; align-items: center; gap: 48px; justify-content: space-between;
+    }
+
+    .band-track { flex:1; height: 3px; background: var(--border); border-radius: 2px; position: relative; }
+    .band-fill { height:100%; width:var(--progress, 0%); background: var(--accent); border-radius: 2px; transition: width 0.3s ease; }
+
+    .band-meta { display: flex; gap: 32px; }
+    .band-meta .i { text-align: center; }
+    .band-meta .i .n { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--fg); line-height: 1; }
+    .band-meta .i .l { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-muted); margin-top: 3px; }
+
+    /* ─── Section Titles ─── */
+    .sec-title { padding: 0 64px; margin-bottom: 56px; }
+    .sec-title .label { color: var(--fg-muted); margin-bottom: 10px; display: block; font-size: 0.78rem; }
+    .sec-title h2 { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 400; letter-spacing: -0.02em; }
+
+    /* ─── Guidelines ─── */
+    .guide-section {
+      padding: 120px 64px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .guide-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(28,25,23,0.05);
+    }
+
+    .guide-card .g-num {
+      font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--fg-faint); margin-bottom: 16px;
+    }
+
+    .guide-card h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+    .guide-card p { font-size: 0.95rem; color: var(--fg-soft); line-height: 1.55; }
+    .guide-card .g-link { margin-top: 16px; }
+    .guide-card .g-link a {
+      font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); text-decoration: none;
+    }
+    .guide-card .g-link a:hover { text-decoration: underline; }
+
+    /* ─── Summer Sprint ─── */
+    .sprint-section {
+      padding: 120px 64px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sprint-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .sprint-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(28,25,23,0.06);
+    }
+
+    .sprint-card .s-label {
+      font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--fg-faint); margin-bottom: 10px;
+    }
+
+    .sprint-card .s-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
+    .sprint-card .s-sub { font-size: 0.9rem; color: var(--fg-soft); margin-bottom: 24px; }
+
+    .sprint-card .s-list { list-style: none; }
+    .sprint-card .s-list li {
+      font-size: 0.92rem; padding: 14px 0;
+      border-top: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    .sprint-card .s-list li .task-label { font-weight: 500; color: var(--fg); }
+    .sprint-card .s-list li .task-source {
+      display: block; font-family: var(--mono); font-size: 0.68rem;
+      color: var(--fg-muted); margin-top: 6px;
+    }
+    .sprint-card .s-list li .task-source a { color: var(--accent); text-decoration: none; }
+    .sprint-card .s-list li .task-source a:hover { text-decoration: underline; }
+
+    /* ─── Stage Sections ─── */
+    .stage-outer { padding: 140px 64px; }
+
+    .stage-section {
+      max-width: 1000px;
+      margin: 0 auto 120px;
+      position: relative;
+      padding-left: 56px;
+    }
+
+    .stage-section:last-child { margin-bottom: 0; }
+
+    .stage-section::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .stage-section.active::before { background: linear-gradient(to bottom, var(--accent) 0%, var(--border) 100%); }
+
+    .stage-header { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 40px; position: relative; }
+
+    .stage-header .circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 0.85rem; color: var(--fg-muted);
+      flex-shrink: 0; position: relative; z-index: 1;
+    }
+
+    .stage-section.active .circle { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+    .stage-header .info { flex: 1; }
+    .stage-header .info h3 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 6px;
+    }
+    .stage-header .info .sub { font-size: 1rem; color: var(--fg-soft); margin-bottom: 10px; }
+    .stage-header .info .time {
+      font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--fg-muted); padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; display: inline-block;
+    }
+
+    .stage-body { display: flex; flex-direction: column; gap: 6px; }
+
+    .stage-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-item .dot {
+      width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; flex-shrink: 0;
+    }
+    .stage-item .dot.done { background: var(--accent); }
+    .stage-item .dot.now { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .stage-item .dot.wait { background: var(--fg-faint); }
+
+    .stage-item .text { flex: 1; }
+    .stage-item .text .task { font-weight: 600; color: var(--fg); margin-bottom: 4px; font-size: 1rem; }
+    .stage-item .text .desc { font-size: 0.88rem; color: var(--fg-soft); line-height: 1.55; }
+    .stage-item .text .desc a { color: var(--accent); text-decoration: none; }
+    .stage-item .text .desc a:hover { text-decoration: underline; }
+
+    .stage-progress { margin-top: 32px; }
+    .stage-progress .bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .stage-progress .bar-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 1s ease; }
+    .stage-progress .bar-label {
+      font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--fg-muted); margin-top: 10px;
+    }
+
+    /* ─── Visa Timeline ─── */
+    .visa-section {
+      padding: 140px 64px;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+    }
+
+    .visa-list { max-width: 900px; margin: 0 auto; }
+
+    .visa-row {
+      display: flex; align-items: flex-start; gap: 40px;
+      padding: 28px 0; border-bottom: 1px solid var(--border);
+    }
+
+    .visa-row .date {
+      width: 140px; flex-shrink: 0; font-family: var(--mono); font-size: 0.82rem;
+      color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 3px;
+    }
+
+    .visa-row .content h4 { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+    .visa-row .content p { font-size: 0.95rem; color: var(--fg-soft); line-height: 1.55; }
+
+    .visa-row .tag {
+      font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 4px; margin-top: 12px; margin-right: 8px; display: inline-block;
+    }
+    .visa-row .tag.cert { background: var(--accent-soft); color: var(--accent); }
+    .visa-row .tag.urgent { background: rgba(176,69,40,0.08); color: var(--accent-warn); }
+    .visa-row .tag.f1 { background: rgba(28,25,23,0.04); color: var(--fg-muted); }
+
+    /* ─── Monthly Grid ─── */
+    .monthly-section { padding: 140px 64px; }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .month-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .month-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(28,25,23,0.05); }
+
+    .month-card .m-label {
+      font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--fg-faint); margin-bottom: 10px;
+    }
+
+    .month-card .m-title { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; }
+
+    .month-card .m-list { list-style: none; }
+    .month-card .m-list li {
+      font-size: 0.88rem; color: var(--fg-soft); padding: 8px 0;
+      border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start;
+      line-height: 1.45;
+    }
+    .month-card .m-list li::before {
+      content: '•'; color: var(--accent); font-size: 1rem; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .month-card .m-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .month-card .m-actions .pill {
+      font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 5px 10px; border-radius: 4px;
+      background: rgba(28,25,23,0.04); color: var(--fg-muted);
+    }
+    .month-card .m-actions .pill.cert { background: var(--accent-soft); color: var(--accent); }
+
+    /* ─── Resources ─── */
+    .res-section { padding: 140px 64px; background: var(--bg-surface); border-top: 1px solid var(--border); }
+
+    .res-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 28px; max-width: 1200px; margin: 0 auto;
+    }
+
+    .res-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .res-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(28,25,23,0.05); }
+
+    .res-card a { text-decoration: none; color: inherit; display: block; }
+    .res-card .r-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--fg); }
+    .res-card .r-desc { font-size: 0.9rem; color: var(--fg-soft); line-height: 1.5; margin-bottom: 14px; }
+    .res-card .r-meta {
+      font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--fg-faint);
+    }
+
+    /* ─── Closing ─── */
+    .closing {
+      padding: 160px 64px; text-align: center; background: var(--bg);
+    }
+
+    .closing blockquote {
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      color: var(--fg-soft);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .closing cite {
+      display: block; margin-top: 20px;
+      font-family: var(--mono); font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--fg-muted); font-style: normal;
+    }
+
+    /* ─── Scroll Animations ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1000px) {
+      .sprint-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 80px 32px 48px; }
+      .band { padding: 14px 32px; gap: 24px; }
+      .sec-title { padding: 0 32px; }
+      .sprint-section, .guide-section { padding: 80px 32px; }
+      .stage-outer { padding: 80px 32px; }
+      .visa-section { padding: 80px 32px; }
+      .monthly-section { padding: 80px 32px; }
+      .res-section { padding: 80px 32px; }
+      .months-grid { grid-template-columns: 1fr; }
+      .closing { padding: 100px 32px; }
+      .visa-row { gap: 20px; }
+      .visa-row .date { width: 90px; font-size: 0.7rem; }
+      .stage-section { padding-left: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-pretitle mono">Career Roadmap / F-1 International Student Edition</div>
+    <h1>
+      Script Kiddie<br>
+      to <em>Security Master</em>
+    </h1>
+    <div class="hero-meta">
+      <div class="h-item"><span class="dot"></span>May 2027 Graduation Target</div>
+      <div class="h-item"><span class="dot"></span>STEM-OPT → H1B × 3</div>
+      <div class="h-item"><span class="dot"></span>Cloud Sec → AI Security</div>
+    </div>
+  </section>
+
+  <nav class="band" id="topBand">
+    <div class="band-track">
+      <div class="band-fill" id="bandFill"></div>
+    </div>
+    <div class="band-meta">
+      <div class="i"><div class="n" id="bLevel">01</div><div class="l">Stage</div></div>
+      <div class="i"><div class="n" id="bCerts">0/4</div><div class="l">Certs</div></div>
+      <div class="i"><div class="n" id="bMonths">0/13</div><div class="l">Months</div></div>
+    </div>
+  </nav>
+
+  <!-- Guidelines -->
+  <section class="guide-section">
+    <div class="sec-title reveal">
+      <span class="label mono">How to Use This Roadmap</span>
+      <h2>Five Rules</h2>
+    </div>
+    <div class="guide-grid" id="guideGrid">
+      <!-- JS rendered -->
+    </div>
+  </section>
+
+  <section class="sprint-section">
+    <div class="sec-title reveal">
+      <span class="label mono">High-Intensity Block</span>
+      <h2>Summer Sprint: Jun – Sep 2026</h2>
+    </div>
+    <div class="sprint-grid" id="sprintGrid"></div>
+  </section>
+
+  <section class="stage-outer">
+    <div class="sec-title reveal">
+      <span class="label mono">Career Progression</span>
+      <h2>Five Stages, One Path</h2>
+    </div>
+    <div id="stages"></div>
+  </section>
+
+  <section class="visa-section">
+    <div class="sec-title reveal">
+      <span class="label mono">Deadlines & Windows</span>
+      <h2>F-1 Visa Timeline</h2>
+    </div>
+    <div class="visa-list" id="visaList"></div>
+  </section>
+
+  <section class="monthly-section">
+    <div class="sec-title reveal">
+      <span class="label mono">Month by Month</span>
+      <h2>May 2026 – May 2027</h2>
+    </div>
+    <div class="months-grid" id="monthsGrid"></div>
+  </section>
+
+  <section class="res-section">
+    <div class="sec-title reveal">
+      <span class="label mono">Free Labs & Tools</span>
+      <h2>Resources</h2>
+    </div>
+    <div class="res-grid" id="resourcesGrid"></div>
+  </section>
+
+  <section class="closing">
+    <blockquote class="reveal">
+      "The best time to plant a tree was twenty years ago. The second best time is now."
+      <cite>Chinese Proverb</cite>
+    </blockquote>
+  </section>
+
+  <script>
+    // ─── Data ───
+
+    const guidelines = [
+      {
+        num: '01', title: 'No learning without building.',
+        body: 'Every certification must be paired with a real project. If you study AWS, build a scanner. If you study security, break a lab. Book knowledge without artifacts is wasted.',
+        link: { text: 'See the project list', href: '#stages' }
+      },
+      {
+        num: '02', title: 'Blog everything.',
+        body: 'If you did not blog it, it did not happen. Write-ups force clarity. They also form your public proof of work — employers read your GitHub and your blog before your resume.',
+        link: { text: 'Dev.to for beginners', href: 'https://dev.to' }
+      },
+      {
+        num: '03', title: 'Apply early and often.',
+        body: 'Do not wait until graduation. Start applying to internships in August 2026, full-time roles in January 2027. Every rejection is data, not defeat. Track every application.',
+        link: { text: 'levels.fyi for salary data', href: 'https://www.levels.fyi' }
+      },
+      {
+        num: '04', title: 'Track the visa clock.',
+        body: 'Missing an OPT filing window or the STEM extension deadline destroys your legal status. Set calendar reminders 90 days in advance. DSO meetings are not optional.',
+        link: { text: 'USCIS OPT timelines', href: 'https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training' }
+      },
+      {
+        num: '05', title: 'Touch the tools.',
+        body: 'Courses do not count. Watch a video, then load the tool. flAWS.cloud, Hack The Box, cloudgoat — these are playgrounds, not textbooks. Spend 70% of your time hands-on.',
+        link: { text: 'PortSwigger Web Security Academy', href: 'https://portswigger.net/web-security' }
+      }
+    ];
+
+    const stages = [
+      {
+        num: '01', title: 'Script Kiddie', sub: 'Foundation Builder', time: 'May 2026 – Aug 2026', status: 0.1, active: true,
+        items: [
+          { task: 'AWS Solutions Architect Associate', desc: 'Architect AWS deployments end-to-end. Core service mastery: EC2, S3, VPC, IAM, Lambda, Route 53. <a href="https://aws.amazon.com/certification/certified-solutions-architect-associate/" target="_blank" rel="noopener">$150 exam fee</a>.', done: false, current: true },
+          { task: 'CompTIA Security+ SY0-701', desc: 'Universal security baseline. Network security, compliance, identity, operations. <a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener">$425 exam fee</a>.', done: false, current: false },
+          { task: 'Build Log Analyzer in Python', desc: 'Parse auth.log / Windows Event logs. Flag anomalies, generate reports. Publish on <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> with README.', done: false, current: false },
+          { task: 'Build AWS Security Scanner (Boto3)', desc: 'Audit S3 buckets for public ACLs, scan IAM policies for overpermission, find unencrypted EBS volumes.', done: false, current: false },
+          { task: 'Apply to Internship Roles', desc: 'Apply to 12–15 roles. Amazon AWS, Microsoft, Google, Deloitte, EY, KPMG, CrowdStrike, Palo Alto.', done: false, current: false },
+          { task: 'Linux & Bash Mastery', desc: 'Automate with awk, sed, jq, crontab. Script daily tasks. Goal: no GUI for dev work.', done: false, current: false },
+        ]
+      },
+      {
+        num: '02', title: 'Security Operator', sub: 'First Line Defense', time: 'Aug 2026 – May 2027', status: 0, active: false,
+        items: [
+          { task: 'Bug Bounty: First Valid Finding', desc: '<a href="https://hackerone.com" target="_blank" rel="noopener">HackerOne</a> or <a href="https://bugcrowd.com" target="_blank" rel="noopener">Bugcrowd</a>. Target public programs. Document full chain — recon → vuln → PoC.', done: false, current: false },
+          { task: 'Build SOC SIEM Forwarder', desc: 'Ingest syslogs into Splunk / ELK. Create dashboards and alerting rules. Add to portfolio site.', done: false, current: false },
+          { task: 'Land First Job / Internship', desc: 'SOC Analyst, Security Engineer intern, or Cloud Sec associate.', done: false, current: false },
+          { task: 'Publish 6 Technical Blog Posts', desc: 'AWS scanner walkthrough, Security+ study guide, bug bounty write-up, SIEM setup guide, LLM security intro.', done: false, current: false },
+          { task: '10 Merged Open-Source PRs', desc: 'Contribute to security tools on <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>. Start with documentation, then features. Build public proof of work.', done: false, current: false },
+        ]
+      },
+      {
+        num: '03', title: 'Security Engineer', sub: 'Cloud & Systems Defender', time: 'May 2027 – May 2028', status: 0, active: false,
+        items: [
+          { task: 'AWS Security Specialty', desc: 'Deep cloud security: encryption, network hardening, incident response. <a href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener">$300 exam fee</a>.', done: false, current: false },
+          { task: 'CISSP Certification', desc: 'Gold standard for senior roles. 5-year experience required for full certification — take Associate track if short. <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener">$749 exam fee</a>.', done: false, current: false },
+          { task: 'Build Adversarial Defense System', desc: 'Train a small model on poisoned data and build detection / mitigation pipeline. Publish paper or blog.', done: false, current: false },
+          { task: 'H1B Lottery — 1st Try (March 2028)', desc: '~20% single-year chance. Employer must sponsor by mid-February. Have offer locked by Dec 2027.', done: false, current: false },
+          { task: 'Target Companies: APAC Presence', desc: 'Amazon AWS, Microsoft, Google, Deloitte, EY, KPMG, Samsung SDS, SK Shieldus.', done: false, current: false },
+        ]
+      },
+      {
+        num: '04', title: 'Security Master', sub: 'Architect & Leader', time: 'Year 3–5', status: 0, active: false,
+        items: [
+          { task: 'H1B Lottery — 2nd Try (March 2029)', desc: '~36% cumulative two-year chance. No guarantee. Build leverage with employer.', done: false, current: false },
+          { task: 'H1B Lottery — 3rd Try (March 2030)', desc: '~50% cumulative three-year chance. Final attempt.', done: false, current: false },
+          { task: 'Staff / Lead Security Engineer', desc: 'Own architecture decisions. Mentor juniors. Set security standards for org.', done: false, current: false },
+          { task: 'Global Role or US Senior Role', desc: 'H1B won: stay, grow, green card path. H1B not won: leverage 5 years US experience for global roles.', done: false, current: false },
+        ]
+      },
+      {
+        num: '★', title: 'AI Security Mage', sub: 'Rare Specialization — Parallel Track', time: 'Always Running', status: 0.05, active: false,
+        items: [
+          { task: 'Learn Transformer Architecture', desc: 'Understand attention, embeddings, tokenization. Watch <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Andrej Karpathy Neural Networks from Scratch</a>.', done: false, current: false },
+          { task: 'Build LLM Security Scanner', desc: 'Automated jailbreak testing and prompt injection detection on local models via <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> or <a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>.', done: false, current: false },
+          { task: 'Read Key Papers', desc: 'DeepSeek-Coder v2 technical report, Google Project Zero LLM post, <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP LLM Top 10</a>.', done: false, current: false },
+          { task: 'Target: LLM Security Engineer ($120–200K)', desc: 'Prompt security, model alignment red-teaming, adversarial robustness. Small but growing niche.', done: false, current: false },
+        ]
+      }
+    ];
+
+    const visaEvents = [
+      { d: 'Now', label: 'Start', desc: 'Begin cert and project sprint. You are here.', tags: ['f1'] },
+      { d: 'Aug 2026', label: 'AWS SAA Exam', desc: 'First cert checkpoint. $150.', tags: ['cert'] },
+      { d: 'Oct 2026', label: 'Security+ Exam', desc: 'Universal baseline cert. $425.', tags: ['cert'] },
+      { d: 'Nov 2026', label: 'Internship Registration', desc: 'Register internship course, get updated I-20.', tags: ['urgent', 'f1'] },
+      { d: 'Dec 2026', label: 'AWS Security Specialty', desc: 'Cloud security deep dive. $300.', tags: ['cert'] },
+      { d: 'Feb 2027', label: 'OPT Application', desc: 'File I-765 with USCIS ($470). 90 days before graduation. No international travel until EAD.', tags: ['urgent', 'f1'] },
+      { d: 'May 2027', label: 'Graduation + OPT Year 1', desc: 'STEM degree conferred. Cannot work until EAD card arrives.', tags: ['f1'] },
+      { d: 'Mar 2028', label: 'H1B Lottery #1', desc: '~20% single-year selection chance.', tags: ['f1'] },
+      { d: 'Feb 2028', label: 'STEM Extension', desc: 'File I-765 120 days before OPT expiry. $470. Triggers 2 more years of work authorization.', tags: ['urgent', 'f1'] },
+      { d: 'Mar 2029', label: 'H1B Lottery #2', desc: '~36% cumulative chance after 2 years.', tags: ['f1'] },
+      { d: 'Mar 2030', label: 'H1B Lottery #3', desc: '~50% cumulative chance. Final attempt.', tags: ['f1'] },
+      { d: 'May 2030', label: 'OPT Ends — Decision', desc: 'H1B won → stay and grow. No H1B → leverage 5 years experience elsewhere.', tags: ['urgent', 'f1'] },
+    ];
+
+    const months = [
+      {
+        m: 'May 2026', title: 'AWS SAA Study Begins',
+        tasks: ['Enroll in Cantrill SAA course or AWS Skill Builder', 'Set up free-tier AWS account for labs', 'Build first Python script: S3 bucket scanner'],
+        tags: ['aws-saa', 'python']
+      },
+      {
+        m: 'Jun 2026', title: 'Python + Linux Deep Dive',
+        tasks: ['Linux CLI mastery: awk, sed, grep, jq, cron', 'Build log parser for /var/log/auth.log', 'Deploy first EC2 instance via CLI'],
+        tags: ['linux', 'python']
+      },
+      {
+        m: 'Jul 2026', title: 'Networking & Cloud Labs',
+        tasks: ['Build home lab: Ubuntu server + firewall rules', 'Practice VPC design: public/private subnets', 'Start flAWS.cloud CTF levels'],
+        tags: ['networking', 'home-lab']
+      },
+      {
+        m: 'Aug 2026', title: 'AWS SAA Exam + Applications',
+        tasks: ['Take AWS SAA exam ($150)', 'Update resume with cert and projects', 'Apply to 5 internships'],
+        tags: ['cert: aws-saa', 'apply']
+      },
+      {
+        m: 'Sep 2026', title: 'Security+ Study + DSO Meeting',
+        tasks: ['Study Security+ domains 1–3 (Threats, Architecture, Implementation)', 'Schedule DSO meeting for internship paperwork', 'Research 10 target companies with global offices'],
+        tags: ['security+', 'dso-meeting']
+      },
+      {
+        m: 'Oct 2026', title: 'Security+ + Job Hunt',
+        tasks: ['Take Security+ exam ($425)', 'Apply to 10–15 security roles', 'Write first technical blog post'],
+        tags: ['cert: security+', 'apply']
+      },
+      {
+        m: 'Nov 2026', title: 'AWS Security Specialty Study',
+        tasks: ['AWS Security Specialty course + hands-on labs', 'Register internship course, get updated I-20', 'Start SOC/SIEM project architecture'],
+        tags: ['aws-sec-spec', 'internship-reg']
+      },
+      {
+        m: 'Dec 2026', title: 'Internship + AWS Sec Spec Exam',
+        tasks: ['Begin internship', 'AWS Security Specialty exam ($300)', 'Build SIEM log forwarder prototype'],
+        tags: ['cert: aws-sec-spec', 'internship-work']
+      },
+      {
+        m: 'Jan 2027', title: 'Internship Wrap + Portfolio Push',
+        tasks: ['Document internship project outcomes on portfolio', 'Polish GitHub: READMEs, CI badges, demo GIFs', 'Publish blog post #2: internship experience'],
+        tags: ['resume', 'portfolio']
+      },
+      {
+        m: 'Feb 2027', title: 'OPT Filing',
+        tasks: ['File I-765 OPT application with USCIS ($470)', 'No international travel during processing', 'Line up 3–5 job referrals for post-grad'],
+        tags: ['opt', 'uscis']
+      },
+      {
+        m: 'Mar 2027', title: 'Job Search Sprint',
+        tasks: ['CISSP Associate materials (if time permits)', 'Build LLM security scanner prototype', 'Apply to roles at CrowdStrike, Palo Alto, etc.'],
+        tags: ['cissp', 'project: llm-scanner']
+      },
+      {
+        m: 'Apr 2027', title: 'Final Semester',
+        tasks: ['Complete compliance dashboard project', 'Schedule 3 practice interviews per week', 'Secure at least one verbal offer before graduation'],
+        tags: ['project: compliance', 'interviews']
+      },
+      {
+        m: 'May 2027', title: 'Graduation',
+        tasks: ['STEM degree officially conferred', 'Activate OPT authorization, begin Year 1', 'Move to work city, set up workspace'],
+        tags: ['graduate', 'opt-start']
+      },
+    ];
+
+    const resources = [
+      { name: 'OWASP Web Security Academy', desc: 'Free hands-on web security labs. Industry standard for learning real attack chains.', host: 'portswigger.net', link: 'https://portswigger.net/web-security' },
+      { name: 'flAWS.cloud', desc: 'AWS cloud security CTF. Interactive challenges teaching S3, IAM, and EC2 misconfigurations.', host: 'flaws.cloud', link: 'https://flaws.cloud' },
+      { name: 'cloudgoat', desc: 'Vulnerable-by-design AWS environments. Build, break, and learn real cloud security.', host: 'github.com', link: 'https://github.com/RhinoSecurityLabs/cloudgoat' },
+      { name: 'NVIDIA garak', desc: 'LLM vulnerability scanner. Automated jailbreaks, prompt injection, and data extraction.', host: 'github.com', link: 'https://github.com/NVIDIA/garak' },
+      { name: 'protectai/llm-guard', desc: 'Security toolkit for LLM interactions. Input sanitization, output filtering, injection detection.', host: 'github.com', link: 'https://github.com/protectai/llm-guard' },
+      { name: 'AWS Well-Architected Labs', desc: 'Zero-cost AWS security architecture practice. Hands-on not lecture-based.', host: 'wellarchitectedlabs.com', link: 'https://www.wellarchitectedlabs.com' },
+      { name: 'Hack The Box', desc: 'Live target practice. Free tier covers most boxes. Proves practical skills.', host: 'hackthebox.com', link: 'https://www.hackthebox.com' },
+      { name: 'OWASP wrongsecrets', desc: 'Secrets misconfiguration playground. Learn how not to store credentials.', host: 'github.com', link: 'https://github.com/OWASP/wrongsecrets' },
+    ];
+
+    const sprintData = [
+      {
+        month: 'June 2026', num: '01', title: 'Linux & Python',
+        sub: 'Foundation for everything',
+        items: [
+          { task: 'Linux CLI mastery: awk, sed, jq, cron', source: 'linuxcommand.org, Ryan’s Tutorials, man pages' },
+          { task: 'Python automation: file parsing, API calls', source: 'Automate the Boring Stuff (free), Python official docs' },
+          { task: 'First GitHub repo with clean README', source: 'GitHub Docs: About READMEs' },
+          { task: 'Practice on TryHackMe or Hack The Box free', source: 'tryhackme.com (free rooms), hackthebox.com' },
+        ]
+      },
+      {
+        month: 'July 2026', num: '02', title: 'Networking & Cloud Basics',
+        sub: 'TCP/IP then AWS free tier',
+        items: [
+          { task: 'TCP/IP, DNS, HTTP deep dive', source: 'Practical Networking .net (free), Wireshark docs' },
+          { task: 'Home network: router, firewall, VLANs', source: 'Cisco Networking Academy (free), OPNsense Wiki' },
+          { task: 'AWS free-tier: EC2, S3, IAM from CLI', source: 'AWS Skill Builder free tier, aws.amazon.com/getting-started' },
+          { task: 'flAWS.cloud CTF: levels 1–6', source: 'flaws.cloud (free, by Skyline)' },
+        ]
+      },
+      {
+        month: 'August 2026', num: '03', title: 'AWS SAA Prep',
+        sub: 'Cert sprint + SAA exam',
+        items: [
+          { task: 'Cantrill SAA course / AWS Skill Builder', source: 'learn.cantrill.io or AWS Skill Builder free tier' },
+          { task: '20+ hands-on labs: VPC, Lambda, Route 53', source: 'AWS free tier console + wellarchitectedlabs.com' },
+          { task: 'AWS SAA practice exams until 85%+', source: 'AWS official practice, Tutorial Dojo (Udemy)' },
+          { task: 'Schedule and take SAA exam ($150)', source: 'Pearson VUE via aws.training' },
+        ]
+      },
+      {
+        month: 'September 2026', num: '04', title: 'Security+ + Internship Planning',
+        sub: 'Dual track: cert + paperwork',
+        items: [
+          { task: 'Security+ domains 1–3: study guide', source: 'Professor Messer (free YouTube), CompTIA SY0-701 objectives' },
+          { task: 'Schedule DSO meeting for internship paperwork', source: 'University international office' },
+          { task: 'Research 15 target companies, track roles', source: 'LinkedIn Jobs, wellfound.com, levels.fyi' },
+          { task: 'First blog post: AWS SAA experience', source: 'Dev.to, Medium, or personal WordPress' },
+        ]
+      }
+    ];
+
+    // ─── Helpers ───
+    function formatSource(src) {
+      if (!src) return '';
+      const parts = src.split(',').map(s => s.trim());
+      return parts.map(part => {
+        let url = part;
+        if (!url.startsWith('http')) url = 'https://' + url;
+        const clean = part.replace(/^https?:\/\//, '');
+        return `<a href="${url}" target="_blank" rel="noopener">${clean}</a>`;
+      }).join(', ');
+    }
+
+    // ─── Render Guidelines ───
+    const guideGrid = document.getElementById('guideGrid');
+    guidelines.forEach((g, i) => {
+      const card = document.createElement('div');
+      card.className = 'guide-card reveal';
+      card.style.transitionDelay = `${i * 0.06}s`;
+      card.innerHTML = `
+        <div class="g-num">Rule ${g.num}</div>
+        <h3>${g.title}</h3>
+        <p>${g.body}</p>
+        <div class="g-link"><a href="${g.link.href}" target="_blank" rel="noopener">${g.link.text} ↗</a></div>
+      `;
+      guideGrid.appendChild(card);
+    });
+
+    // ─── Render Sprint Grid ───
+    const sprintGrid = document.getElementById('sprintGrid');
+    sprintData.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'sprint-card reveal';
+      card.style.transitionDelay = `${i * 0.06}s`;
+      const list = s.items.map(it => `
+        <li>
+          <span class="task-label">${it.task}</span>
+          <span class="task-source">→ ${formatSource(it.source)}</span>
+        </li>
+      `).join('');
+      card.innerHTML = `
+        <div class="s-label">Sprint ${s.num} — ${s.month}</div>
+        <div class="s-title">${s.title}</div>
+        <div class="s-sub">${s.sub}</div>
+        <ul class="s-list">${list}</ul>
+      `;
+      sprintGrid.appendChild(card);
+    });
+
+    // ─── Render Stages ───
+    const stageContainer = document.getElementById('stages');
+    stages.forEach((s, si) => {
+      const section = document.createElement('section');
+      section.className = 'stage-section reveal' + (s.active ? ' active' : '');
+      section.style.transitionDelay = '0.1s';
+
+      const itemsHtml = s.items.map(it => {
+        let cls = 'wait';
+        if (it.done) cls = 'done';
+        else if (it.current) cls = 'now';
+        return `
+          <div class="stage-item">
+            <span class="dot ${cls}"></span>
+            <div class="text">
+              <div class="task">${it.task}</div>
+              <div class="desc">${it.desc}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      section.innerHTML = `
+        <div class="stage-header">
+          <div class="circle">${s.num}</div>
+          <div class="info">
+            <h3>${s.title}</h3>
+            <div class="sub">${s.sub}</div>
+            <div class="time">${s.time}</div>
+          </div>
+        </div>
+        <div class="stage-body">
+          ${itemsHtml}
+        </div>
+        <div class="stage-progress">
+          <div class="bar"><div class="bar-fill" style="width:${(s.status * 100).toFixed(0)}%"></div></div>
+          <div class="bar-label">Progress — ${(s.status * 100).toFixed(0)}%</div>
+        </div>
+      `;
+
+      stageContainer.appendChild(section);
+    });
+
+    // ─── Render Visa ───
+    const visaList = document.getElementById('visaList');
+    visaEvents.forEach((v, i) => {
+      const row = document.createElement('div');
+      row.className = 'visa-row reveal';
+      row.style.transitionDelay = `${i * 0.04}s`;
+      const tags = v.tags.map(t => `<span class="tag ${t}">${t}</span>`).join('');
+      row.innerHTML = `
+        <div class="date">${v.d}</div>
+        <div class="content">
+          <h4>${v.label}</h4>
+          <p>${v.desc}</p>
+          ${tags}
+        </div>
+      `;
+      visaList.appendChild(row);
+    });
+
+    // ─── Render Months ───
+    const grid = document.getElementById('monthsGrid');
+    months.forEach((mo, i) => {
+      const card = document.createElement('div');
+      card.className = 'month-card reveal';
+      card.style.transitionDelay = `${i * 0.03}s`;
+      const list = mo.tasks.map(t => `<li>${t}</li>`).join('');
+      const pills = mo.tags.map(a => {
+        const cls = a.includes('cert') ? 'pill cert' : 'pill';
+        return `<span class="${cls}">${a}</span>`;
+      }).join('');
+      card.innerHTML = `
+        <div class="m-label">${mo.m}</div>
+        <div class="m-title">${mo.title}</div>
+        <ul class="m-list">${list}</ul>
+        <div class="m-actions">${pills}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // ─── Render Resources ───
+    const resGrid = document.getElementById('resourcesGrid');
+    resources.forEach((r, i) => {
+      const card = document.createElement('div');
+      card.className = 'res-card reveal';
+      card.style.transitionDelay = `${i * 0.03}s`;
+      card.innerHTML = `
+        <a href="${r.link}" target="_blank" rel="noopener">
+          <div class="r-title">${r.name}</div>
+          <div class="r-desc">${r.desc}</div>
+          <div class="r-meta">↗ ${r.host}</div>
+        </a>
+      `;
+      resGrid.appendChild(card);
+    });
+
+    // ─── Progress Band ───
+    window.addEventListener('scroll', () => {
+      const scroll = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = Math.min((scroll / docHeight) * 100, 100);
+      document.getElementById('bandFill').style.width = pct + '%';
+    });
+
+    // ─── Scroll Reveal ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
